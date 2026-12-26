@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>待辦看板</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <h1 class="app-title">待辦清單</h1>
+        <p class="app-date" id="today-date"></p>
+      </div>
+      <span class="app-badge" id="remaining-badge" aria-live="polite">0 項進行中</span>
+    </header>
+
+    <form class="task-form" id="task-form" autocomplete="off">
+      <input
+        type="text"
+        id="task-input"
+        class="task-input"
+        placeholder="新增一項任務..."
+        aria-label="任務內容"
+        maxlength="120"
+        required
+      />
+      <div class="task-form-controls">
+        <input
+          type="text"
+          id="assignee-input"
+          class="assignee-input"
+          placeholder="負責人（選填）"
+          aria-label="負責人"
+          maxlength="30"
+        />
+        <select id="category-select" class="category-select" aria-label="任務分類">
+          <option value="work">工作</option>
+          <option value="life">生活</option>
+        </select>
+        <select id="priority-select" class="priority-select" aria-label="優先程度">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <button type="submit" class="add-button" aria-label="新增任務">新增</button>
+      </div>
+    </form>
+
+    <nav class="filter-bar" aria-label="分類篩選">
+      <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">
+        全部 <span class="tab-count" id="count-all">0</span>
+      </button>
+      <button type="button" class="filter-tab" data-filter="work" aria-pressed="false">
+        工作 <span class="tab-count" id="count-work">0</span>
+      </button>
+      <button type="button" class="filter-tab" data-filter="life" aria-pressed="false">
+        生活 <span class="tab-count" id="count-life">0</span>
+      </button>
+    </nav>
+
+    <section class="board" aria-label="任務看板">
+      <div class="board-column" data-status="todo">
+        <div class="column-header">
+          <h2 class="column-title">
+            <span class="status-dot is-todo" aria-hidden="true"></span>
+            To-do
+          </h2>
+          <span class="column-count" id="count-todo">0</span>
+        </div>
+        <div class="column-list" id="list-todo" data-status="todo" role="list"></div>
+      </div>
+
+      <div class="board-column" data-status="process">
+        <div class="column-header">
+          <h2 class="column-title">
+            <span class="status-dot is-process" aria-hidden="true"></span>
+            process
+          </h2>
+          <span class="column-count" id="count-process">0</span>
+        </div>
+        <div class="column-list" id="list-process" data-status="process" role="list"></div>
+      </div>
+
+      <div class="board-column" data-status="done">
+        <div class="column-header">
+          <h2 class="column-title">
+            <span class="status-dot is-done" aria-hidden="true"></span>
+            done
+          </h2>
+          <span class="column-count" id="count-done">0</span>
+        </div>
+        <div class="column-list" id="list-done" data-status="done" role="list"></div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span class="footer-summary" id="footer-summary">尚無任務</span>
+      <button type="button" class="clear-button" id="clear-completed" hidden>
+        清除已完成
+      </button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
